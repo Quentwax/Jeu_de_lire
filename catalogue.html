@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Jeu Dé Lire : mangas, cartes à collectionner et jeux de société pour toutes les passions.">
+  <title>Jeu Dé Lire — Tous tes univers au même endroit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header home-header">
+    <a class="brand" href="index.html" aria-label="Jeu Dé Lire, accueil">
+      <span class="brand-mark" aria-hidden="true">♠</span>
+      <span class="brand-copy"><strong>Jeu Dé Lire</strong><small>La boutique de vos passions</small></span>
+    </a>
+    <nav class="home-nav" aria-label="Navigation principale">
+      <a href="manga.html">Mangas</a>
+      <a href="tcg.html">TCG</a>
+      <a href="jeux-videos.html">Jeux Vidéos</a>
+      <a href="jeux_societe.html">Jeux de Société</a>
+    </nav>
+    <div class="home-actions">
+      <form class="home-search" action="catalogue.html" method="get">
+        <label class="sr-only" for="site-search">Rechercher dans le catalogue</label>
+        <input type="search" id="site-search" name="q" placeholder="Rechercher..." aria-label="Rechercher">
+      </form>
+      <a class="button button-outline home-cart" href="panier.html" aria-label="Voir le panier">Panier <span aria-hidden="true">🛒</span></a>
+    </div>
+  </header>
+
+
+<h1 style="text-align: left; margin-left:2%">Catalogue</h1>
+<h2 style="margin-left:2%"> Vous cherchez quelque chose ? Nous l'avons !</h2>
+
+<main class="catalogue-main">
+<section class="catalogue-filters" aria-labelledby="catalogue-filters-title">
+  <div class="catalogue-filters__panel">
+    <h2 id="catalogue-filters-title">Filtrer les produits du catalogue</h2>
+    <form id="catalogue-products-filters" class="catalogue-filters__controls">
+      <div class="catalogue-filters__field">
+        <label for="product-category">Catégorie</label>
+        <select id="product-category" name="category">
+          <option value="">Toutes les catégories</option>
+          <option value="Mangas">Mangas</option>
+          <option value="TCG">Cartes à collectionner (TCG)</option>
+          <option value="Jeux de société">Jeux de société</option>
+          <option value="Jeux vidéo">Jeux vidéo</option>
+        </select>
+      </div>
+
+      <div class="catalogue-filters__field">
+        <label for="product-sort">Trier par</label>
+        <select id="product-sort" name="sort">
+          <option value="name">Nom du produit</option>
+          <option value="price-ascending">Prix croissant</option>
+          <option value="price-descending">Prix décroissant</option>
+        </select>
+      </div>
+
+      <button class="catalogue-filters__reset" type="reset" form="catalogue-products-filters">Effacer les filtres</button>
+    </form>
+  </div>
+</section>
+
+<section class="catalogue-results" aria-label="Produits disponibles">
+  <p id="catalogue-status" role="status" aria-live="polite"></p>
+  <div id="catalogue-products" class="catalogue-product-grid"></div>
+</section>
+</main>
+
+<footer style="background-color: #172238; padding: 20px; text-align: center;">
+  <p  style="color: #fff;">&copy; 2026 Jeu Dé Lire. Tous droits réservés.</p>
+</footer>
+<script type="module" src="catalogue.js"></script>
+</body>
+</html>

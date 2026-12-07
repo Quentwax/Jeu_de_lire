@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == "quentwax76@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+
+    function validProduct(data) {
+      return data.keys().hasAll([
+          "name", "category", "price", "detail", "description", "image", "tag", "stock"
+        ])
+        && data.keys().hasOnly([
+          "name", "category", "price", "detail", "description", "image", "tag", "stock", "details"
+        ])
+        && (!data.keys().hasAny(["details"]) || data.details is map)
+        && data.name is string
+        && data.name.size() > 0
+        && data.name.size() <= 100
+        && data.category is string
+        && data.category.size() > 0
+        && data.category.size() <= 60
+        && data.price is number
+        && data.price > 0
+        && data.price <= 100000
+        && data.detail is string
+        && data.detail.size() > 0
+        && data.detail.size() <= 100
+        && data.description is string
+        && data.description.size() > 0
+        && data.description.size() <= 1000
+        && data.image is string
+        && data.image.size() <= 500
+        && data.tag is string
+        && data.tag.size() <= 30
+        && data.stock is int
+        && data.stock >= 0
+        && data.stock <= 100000;
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow create: if isAdmin() && validProduct(request.resource.data);
+      allow update: if isAdmin() && validProduct(request.resource.data);
+      allow delete: if isAdmin();
+    }
+  }
+}

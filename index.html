@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Découvrez mangas, cartes à collectionner et jeux chez Jeu Dé Lire. Trouvez votre prochain coup de cœur.">
+  <title>Jeu Dé Lire — Vos univers, votre boutique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="home-page">
+  <div class="announcement">L'univers du jeu et de la lecture, réuni au même endroit</div>
+
+  <header class="site-header home-header">
+    <a class="brand" href="index.html" aria-label="Jeu Dé Lire, accueil">
+      <span class="brand-mark" aria-hidden="true">♠</span>
+      <span class="brand-copy"><strong>Jeu Dé Lire</strong><small>La boutique de vos passions</small></span>
+    </a>
+    <nav class="home-nav" aria-label="Navigation principale">
+      <a href="manga.html">Mangas</a>
+      <a href="tcg.html">TCG</a>
+      <a href="jeux-videos.html">Jeux Vidéos</a>
+      <a href="jeux_societe.html">Jeux de Société</a>
+    </nav>
+    <div class="home-actions">
+      <form class="home-search" action="catalogue.html" method="get">
+        <label class="sr-only" for="site-search">Rechercher dans le catalogue</label>
+        <input type="search" id="site-search" name="q" placeholder="Rechercher..." aria-label="Rechercher">
+      </form>
+      <a class="button button-outline home-cart" href="panier.html" aria-label="Voir le panier">Panier <span aria-hidden="true">🛒</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="home-hero" aria-label="À la découverte de nos univers">
+      <div id="carousel">
+        <img id="image" src="images/castle.jpg" alt="Château dans la brume">
+      </div>
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <span class="hero-eyebrow">Entrez dans votre prochain univers</span>
+        <h1 id="hero-title">L'aventure commence ici.</h1>
+        <p id="hero-description">Mangas, cartes et jeux : trouvez de quoi nourrir toutes vos passions.</p>
+        <a class="button button-primary hero-button" href="catalogue.html">Explorer la boutique <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="carousel-controls">
+        <button type="button" class="carousel-arrow" id="previous-image" aria-label="Photo précédente">←</button>
+        <div id="carousel-indicators" aria-label="Choisir une photo"></div>
+        <button type="button" class="carousel-arrow" id="next-image" aria-label="Photo suivante">→</button>
+      </div>
+    </section>
+
+    <section class="home-intro" aria-labelledby="home-intro-title">
+      <span class="eyebrow">Bienvenue chez Jeu Dé Lire</span>
+      <h2 id="home-intro-title">Vos passions ont trouvé leur place.</h2>
+      <p>Un manga à dévorer, une carte à ajouter à votre collection ou un jeu à partager : faites votre prochaine découverte.</p>
+    </section>
+
+    <section class="home-categories" aria-label="Découvrir nos catégories">
+      <a class="category-card category-manga" href="manga.html" style="color: #ffffff;">
+        <img src="images/wallpaper_manga_shelf.jpg" alt="" loading="lazy">
+        <span class="category-card__content"><span class="category-card__eyebrow">À lire sans modération</span><strong>Mangas</strong><span>Découvrir la sélection <span aria-hidden="true">→</span></span></span>
+      </a>
+      <a class="category-card category-tcg" href="tcg.html" style="color: #ffffff;">
+        <img src="images/Tcg_pp.png" alt="" loading="lazy">
+        <span class="category-card__content"><span class="category-card__eyebrow">À collectionner</span><strong>Cartes &amp; TCG</strong><span>Voir les cartes <span aria-hidden="true">→</span></span></span>
+      </a>
+      <a class="category-card category-games" href="catalogue.html" style="color: #ffffff;">
+        <img src="images/comics.png" alt="" loading="lazy">
+        <span class="category-card__content"><span class="category-card__eyebrow">À partager</span><strong>Jeux &amp; découvertes</strong><span>Explorer le catalogue <span aria-hidden="true">→</span></span></span>
+      </a>
+    </section>
+
+    <section class="home-discovery">
+      <div>
+        <span class="eyebrow">La prochaine pépite vous attend</span>
+        <h2>Faites place à la découverte.</h2>
+        <p>Parcourez notre catalogue et trouvez votre prochain coup de cœur.</p>
+      </div>
+      <a class="button button-primary" href="catalogue.html">Voir tout le catalogue <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer home-footer">
+    <div class="footer-bottom">
+      <span>© 2026 Jeu Dé Lire. Tous droits réservés.</span>
+      <a href="index.html">Retour à l’accueil ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    const slides = [
+      {
+        src: "images/castle.jpg",
+        alt: "Château dans la brume",
+        title: "L'aventure commence ici.",
+        description: "Mangas, cartes et jeux : trouvez de quoi nourrir toutes vos passions."
+      },
+      {
+        src: "images/Kagurabachi_anime.jpg",
+        alt: "Illustration inspirée de l'univers manga",
+        title: "Un nouvel univers à explorer.",
+        description: "Laissez-vous guider vers votre prochaine lecture coup de cœur."
+      },
+      {
+        src: "images/chapitre_14.webp",
+        alt: "Illustration de cartes à collectionner",
+        title: "Collectionnez vos moments préférés.",
+        description: "Découvrez les cartes et les nouveautés qui feront votre collection."
+      },
+      {
+        src: "images/manga_background.webp",
+        alt: "Illustration de mangas",
+        title: "Votre prochaine histoire vous attend.",
+        description: "Parcourez notre sélection et trouvez celle qui vous ressemble."
+      }
+    ];
+    const carouselImage = document.getElementById("image");
+    const indicators = document.getElementById("carousel-indicators");
+    const heroTitle = document.getElementById("hero-title");
+    const heroDescription = document.getElementById("hero-description");
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      const slide = slides[currentSlide];
+      carouselImage.src = slide.src;
+      carouselImage.alt = slide.alt;
+      heroTitle.textContent = slide.title;
+      heroDescription.textContent = slide.description;
+
+      indicators.querySelectorAll("button").forEach((button, buttonIndex) => {
+        const isCurrent = buttonIndex === currentSlide;
+        button.classList.toggle("is-active", isCurrent);
+        button.setAttribute("aria-current", isCurrent ? "true" : "false");
+      });
+    }
+
+    slides.forEach((slide, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", `Afficher la photo ${index + 1}`);
+      button.addEventListener("click", () => showSlide(index));
+      indicators.appendChild(button);
+    });
+
+    document.getElementById("previous-image").addEventListener("click", () => showSlide(currentSlide - 1));
+    document.getElementById("next-image").addEventListener("click", () => showSlide(currentSlide + 1));
+    showSlide(currentSlide);
+    window.setInterval(() => showSlide(currentSlide + 1), 6000);
+  </script>
+</body>
+</html>

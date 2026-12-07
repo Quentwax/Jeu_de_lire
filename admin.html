@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Administration de la boutique Jeu Dé Lire.">
+  <title>Administration — Jeu Dé Lire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">Administration de la boutique Jeu Dé Lire</div>
+  <header class="site-header admin-header">
+    <a class="brand" href="index.html" aria-label="Retour à la boutique">
+      <span class="brand-mark" aria-hidden="true">♠</span>
+      <span class="brand-copy"><strong>JEU DÉ <em>LIRE</em></strong><small>Mangas · TCG · Jeux de société</small></span>
+    </a>
+    <a class="button button-outline" href="index.html">← Retour à la boutique</a>
+  </header>
+  <main class="admin-main">
+    <div class="breadcrumbs"><a href="index.html">Accueil</a><span>›</span><span>Administration</span></div>
+    <section class="admin-intro">
+      <span class="eyebrow eyebrow-dark">GESTION DE LA BOUTIQUE</span>
+      <h1>Gérer les produits</h1>
+      <p>Ajoute, modifie ou supprime les produits affichés dans le catalogue.</p>
+    </section>
+    <section class="admin-login" id="adminLoginSection" aria-labelledby="adminLoginTitle">
+      <h2 id="adminLoginTitle">Connexion administrateur</h2>
+      <p>Connecte-toi avec Google avec le compte administrateur autorisé.</p>
+      <button class="button button-primary" id="adminGoogleSignIn" type="button">Se connecter avec Google <span>→</span></button>
+      <p class="admin-login-hint">Compte administrateur autorisé : <strong id="adminAllowedEmail"></strong></p>
+      <p class="admin-message" id="loginMessage" role="status" aria-live="polite"></p>
+    </section>
+    <section class="admin-workspace" id="adminWorkspace" hidden>
+    <div class="admin-session"><span>Connecté en tant que <strong id="adminUserEmail"></strong></span><button class="button button-outline" id="adminSignOut" type="button">Se déconnecter</button></div>
+    <div class="admin-layout">
+      <form class="admin-form" id="productForm">
+        <label for="productName">Nom du produit <span>*</span></label>
+        <input id="productName" name="name" maxlength="100" required placeholder="Ex. Mon nouveau manga">
+
+        <div class="admin-fields-row">
+          <div>
+            <label for="productCategory">Catégorie <span>*</span></label>
+            <input id="productCategory" name="category" list="productCategoryOptions" maxlength="60" required placeholder="Ex. Mangas, Figurines…">
+            <datalist id="productCategoryOptions">
+              <option value="Mangas"></option>
+              <option value="TCG"></option>
+              <option value="Jeux de société"></option>
+              <option value="Jeux vidéo"></option>
+            </datalist>
+          </div>
+          <div>
+            <label for="productPrice">Prix (€) <span>*</span></label>
+            <input id="productPrice" name="price" type="number" min="0.01" max="100000" step="0.01" required placeholder="19,99">
+          </div>
+        </div>
+
+        <div class="admin-fields-row">
+          <div>
+            <label for="productDetail">Détail / sous-catégorie <span>*</span></label>
+            <input id="productDetail" name="detail" maxlength="100" required placeholder="Ex. Manga ·">
+          </div>
+          <div>
+            <label for="productStock">Stock <span>*</span></label>
+            <input id="productStock" name="stock" type="number" min="0" max="100000" step="1" required value="1">
+          </div>
+        </div>
+        <!-- Caractéristiques propres à la catégorie -->
+        <div id="categoryFields" class="category-fields"></div>
+        <button class="admin-add-detail" id="addCategoryDetail" type="button" hidden>+ Ajouter une caractéristique</button>
+
+        <label for="productDescription">Description <span>*</span></label>
+        <textarea id="productDescription" name="description" rows="4" maxlength="1000" required placeholder="Présente le produit en quelques mots."></textarea>
+
+        <label for="productImage">URL de l’image <small>(facultatif)</small></label>
+        <input id="productImage" name="image" type="url" maxlength="500" placeholder="https://exemple.fr/image.jpg">
+
+        <label for="productTag">Étiquette <small>(facultatif)</small></label>
+        <input id="productTag" name="tag" maxlength="30" placeholder="Nouveauté">
+
+        <div class="admin-form-actions">
+          <button class="button button-primary" type="submit">Ajouter au catalogue <span>→</span></button>
+          <button class="button button-outline" id="cancelProductEdit" type="button" hidden>Annuler la modification</button>
+        </div>
+        <p class="admin-message" id="adminMessage" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="admin-products" aria-labelledby="adminProductsTitle">
+        <div class="admin-products-heading">
+          <div><span class="eyebrow eyebrow-dark">GESTION DU CATALOGUE</span><h2 id="adminProductsTitle">Tous les produits</h2></div>
+          <span class="admin-count" id="productCount">0</span>
+        </div>
+        <div id="adminProductList" class="admin-product-list"></div>
+        <p class="admin-note">Les produits sont enregistrés dans Cloud Firestore et partagés avec les visiteurs du catalogue.</p>
+      </section>
+    </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-bottom"><span>© <span id="year"></span> Jeu Dé Lire.</span><a href="index.html">Retour à la boutique</a></div></footer>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

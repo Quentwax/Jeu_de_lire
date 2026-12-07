@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche produit | Jeu Dé Lire</title>
+
+  <!-- Remplace style.css si ta feuille CSS porte un autre nom -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header home-header">
+    <a class="brand" href="index.html" aria-label="Jeu Dé Lire, accueil">
+      <span class="brand-mark" aria-hidden="true">♠</span>
+      <span class="brand-copy"><strong>Jeu Dé Lire</strong><small>La boutique de vos passions</small></span>
+    </a>
+    <nav class="home-nav" aria-label="Navigation principale">
+      <a href="manga.html">Mangas</a>
+      <a href="tcg.html">TCG</a>
+      <a href="jeux-videos.html">Jeux Vidéos</a>
+      <a href="jeux_societe.html">Jeux de Société</a>
+    </nav>
+    <div class="home-actions">
+      <form class="home-search" action="catalogue.html" method="get">
+        <label class="sr-only" for="site-search">Rechercher dans le catalogue</label>
+        <input type="search" id="site-search" name="q" placeholder="Rechercher..." aria-label="Rechercher">
+      </form>
+      <a class="button button-outline home-cart" href="panier.html" aria-label="Voir le panier">Panier <span aria-hidden="true">🛒</span></a>
+    </div>
+  </header>
+
+  <main id="product-page">
+    <p id="product-status">Chargement du produit...</p>
+
+    <article style="width: 100%;" id="product-card" hidden>
+      <img id="product-image" src="" alt="">
+
+      <div>
+        <p id="product-category"></p>
+        <h2 id="product-name"></h2>
+        <p id="product-detail"></p>
+        <p id="product-description"></p>
+        <p id="product-tag"></p>
+        <p id="product-price"></p>
+        <p id="product-stock"></p>
+        <button id="add-to-cart-button" type="button">
+    Ajouter au panier
+</button>
+      </div>
+    </article>
+  </main>
+
+  <script type="module" src="produit.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guide simple pour comprendre l’ajout de produits et le catalogue Jeu Dé Lire.">
+  <title>Comment fonctionne la boutique ? — Jeu Dé Lire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">Petit guide de la boutique</div>
+  <header class="site-header admin-header">
+    <a class="brand" href="index.html" aria-label="Retour à la boutique">
+      <span class="brand-mark" aria-hidden="true">♠</span>
+      <span class="brand-copy"><strong>JEU DÉ <em>LIRE</em></strong><small>Mangas · TCG · Jeux de société</small></span>
+    </a>
+    <a class="button button-outline" href="admin.html">← Retour à l’administration</a>
+  </header>
+
+  <main class="guide-main">
+    <div class="breadcrumbs"><a href="index.html">Accueil</a><span>›</span><a href="admin.html">Administration</a><span>›</span><span>Guide</span></div>
+    <section class="guide-intro">
+      <span class="eyebrow eyebrow-dark">APPRENDRE EN PRATIQUE</span>
+      <h1>Comment fonctionne l’ajout d’un produit ?</h1>
+      <p>Une page web affiche un formulaire. JavaScript lit ce que tu as saisi, puis Firebase enregistre le produit pour que le catalogue puisse l’afficher.</p>
+    </section>
+
+    <section class="guide-card" aria-labelledby="guide-button-title">
+      <h2 id="guide-button-title">Le bouton, étape par étape</h2>
+      <ol class="guide-steps">
+        <li><strong>Tu remplis le formulaire.</strong> Le nom, la catégorie, le prix, le détail, le stock et la description sont obligatoires. Tu peux choisir une catégorie existante ou en saisir une nouvelle, puis ajouter ses caractéristiques. L’image et l’étiquette sont facultatives.</li>
+        <li><strong>Le navigateur vérifie les champs.</strong> Par exemple, un prix doit être un nombre positif et le nom ne peut pas dépasser la longueur autorisée.</li>
+        <li><strong>Le code JavaScript réagit à l’envoi.</strong> Dans <code>admin.js</code>, <code>form.addEventListener("submit", ...)</code> intercepte le clic et lit les valeurs du formulaire.</li>
+        <li><strong>Le produit est enregistré.</strong> <code>createProduct()</code>, dans <code>product-store.js</code>, vérifie les données puis demande à Firestore de créer un document dans la collection <code>products</code>.</li>
+        <li><strong>Le catalogue se met à jour.</strong> L’écoute Firestore reçoit les changements, <code>catalogue.js</code> dessine une carte pour chaque produit et ajoute les nouvelles catégories au filtre.</li>
+      </ol>
+      <p class="guide-note"><strong>À retenir :</strong> le bouton ne stocke rien lui-même. Il déclenche l’envoi du formulaire, et le JavaScript effectue le travail.</p>
+    </section>
+
+    <section class="guide-card" aria-labelledby="guide-example-title">
+      <h2 id="guide-example-title">Un mini-exemple pour comprendre</h2>
+      <p>Voici le principe d’un formulaire très simple, sans Firebase :</p>
+      <pre><code>&lt;form id="formulaire"&gt;
+  &lt;input name="nom" required&gt;
+  &lt;button type="submit"&gt;Ajouter&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  const formulaire = document.querySelector("#formulaire");
+  formulaire.addEventListener("submit", event =&gt; {
+    event.preventDefault();
+    const donnees = new FormData(formulaire);
+    console.log(donnees.get("nom"));
+  });
+&lt;/script&gt;</code></pre>
+      <p><code>type="submit"</code> fait du bouton un bouton d’envoi. L’événement <code>submit</code> se déclenche au clic (ou quand on valide le formulaire au clavier). <code>preventDefault()</code> empêche le rechargement automatique de la page, puis <code>FormData</code> récupère les valeurs.</p>
+    </section>
+
+    <section class="guide-card" aria-labelledby="guide-files-title">
+      <h2 id="guide-files-title">Où regarder dans le projet ?</h2>
+      <dl class="guide-file-list">
+        <div><dt><code>admin.html</code></dt><dd>La structure de la page admin : champs, bouton et liste des produits.</dd></div>
+        <div><dt><code>admin.js</code></dt><dd>Les actions du formulaire : ajouter, modifier, supprimer et afficher les messages.</dd></div>
+        <div><dt><code>product-store.js</code></dt><dd>Les opérations avec Firestore et les vérifications des données.</dd></div>
+        <div><dt><code>firebase-config.js</code></dt><dd>La connexion de l’application à Firebase et à ses services.</dd></div>
+        <div><dt><code>firestore.rules</code></dt><dd>Les règles de sécurité qui décident qui peut lire ou modifier les produits.</dd></div>
+        <div><dt><code>catalogue.js</code></dt><dd>La lecture des produits et la création des cartes visibles dans le catalogue.</dd></div>
+      </dl>
+    </section>
+
+    <section class="guide-card" aria-labelledby="guide-security-title">
+      <h2 id="guide-security-title">Pourquoi faut-il se connecter ?</h2>
+      <p>La page admin vérifie que le compte Google est autorisé. Mais masquer le formulaire ne suffit pas pour protéger les données : les règles Firestore vérifient aussi chaque opération sur le serveur. Dans ce projet, seuls les comptes autorisés et vérifiés peuvent ajouter, modifier ou supprimer; les visiteurs peuvent lire les produits. Si tu modifies <code>firestore.rules</code>, il faut aussi publier les nouvelles règles dans Firebase : modifier le fichier du projet seul ne change pas les règles déjà actives.</p>
+    </section>
+
+    <nav class="guide-actions" aria-label="Continuer">
+      <a class="button button-primary" href="admin.html">Essayer dans l’administration <span aria-hidden="true">→</span></a>
+      <a class="button button-outline" href="catalogue.html">Voir le catalogue</a>
+    </nav>
+  </main>
+
+  <footer class="site-footer"><div class="footer-bottom"><span>© <span id="year"></span> Jeu Dé Lire.</span><a href="index.html">Retour à la boutique</a></div></footer>
+  <script>document.querySelector("#year").textContent = String(new Date().getFullYear());</script>
+</body>
+</html>

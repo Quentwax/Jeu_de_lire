@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon panier - Jeu Dé Lire</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="panier.js"></script>
+</head>
+<body>
+
+<header class="site-header home-header">
+    <a class="brand" href="index.html" aria-label="Jeu Dé Lire, accueil">
+      <span class="brand-mark" aria-hidden="true">♠</span>
+      <span class="brand-copy"><strong>Jeu Dé Lire</strong><small>La boutique de vos passions</small></span>
+    </a>
+    <nav class="home-nav" aria-label="Navigation principale">
+      <a href="manga.html">Mangas</a>
+      <a href="tcg.html">TCG</a>
+      <a href="jeux-videos.html">Jeux Vidéos</a>
+      <a href="jeux_societe.html">Jeux de Société</a>
+    </nav>
+    <div class="home-actions">
+      <form class="home-search" action="catalogue.html" method="get">
+        <label class="sr-only" for="site-search">Rechercher dans le catalogue</label>
+        <input type="search" id="site-search" name="q" placeholder="Rechercher..." aria-label="Rechercher">
+      </form>
+      <a class="button button-outline home-cart" href="panier.html" aria-label="Voir le panier">Panier <span id="cart-count" style="color:#F08804;">0</span> <span aria-hidden="true">🛒</span></a>
+    </div>
+  </header>
+
+    <main>
+        <h1 style="text-align: center;">Mon panier</h1>
+
+        <p id="cart-status" role="status"></p>
+
+        <section id="cart-empty" hidden>
+            <h2>Ton panier est vide</h2>
+            <p>Découvre nos jeux de société, TCG et mangas.</p>
+            <a href="catalogue.html">Découvrir le catalogue</a>
+        </section>
+
+        <section id="cart-content" hidden>
+            <div id="cart-items"></div>
+
+            <section id="cart-summary">
+                <h2>Récapitulatif</h2>
+
+                <p>
+                    Sous-total :
+                    <span id="cart-subtotal">0,00 €</span>
+                </p>
+
+                <p>
+                    Total :
+                    <strong id="cart-total">0,00 €</strong>
+                </p>
+
+                <button id="clear-cart" type="button" style="border-radius: 10%;">
+                    Vider le panier
+                </button>
+
+                <button id="checkout-button" type="button" disabled>
+                    Commander
+                </button>
+            </section>
+        </section>
+    </main>
+</body>
+</html>
