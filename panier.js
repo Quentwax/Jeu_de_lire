@@ -57,21 +57,25 @@ function renderCart() {
         const imageHTML = item.image
             ? `<img src="${escapeHTML(item.image)}"
                     alt="${escapeHTML(item.name)}"
+                    width="180"
                     class="cart-item-image">`
             : "";
 
         article.innerHTML = `
-            ${imageHTML}
+            <div class="cart-item-image-container">
+                ${imageHTML}
+            </div>
 
             <div class="cart-item-info">
-                <h2>${escapeHTML(item.name)}</h2>
+                <h2 class="cart-item-name">${escapeHTML(item.name)}</h2>
 
-                <p>Prix unitaire :
-                    ${formatPrice(price)}
+                <p class="cart-item-price">
+                    <span>Prix unitaire</span>
+                    <strong>${formatPrice(price)}</strong>
                 </p>
 
-                <label>
-                    Quantité :
+                <label class="cart-item-quantity">
+                    <span>Quantité</span>
                     <input
                         type="number"
                         class="cart-quantity"
@@ -82,18 +86,20 @@ function renderCart() {
                     >
                 </label>
 
-                <p>
-                    Sous-total :
+                <p class="cart-item-subtotal">
+                    <span>Sous-total</span>
                     <strong>${formatPrice(price * quantity)}</strong>
                 </p>
 
-                <button
-                    type="button"
-                    class="remove-item"
-                    data-id="${escapeHTML(item.id)}"
-                >
-                    Supprimer
-                </button>
+                <div class="cart-item-actions">
+                    <button
+                        type="button"
+                        class="remove-item"
+                        data-id="${escapeHTML(item.id)}"
+                    >
+                        Supprimer
+                    </button>
+                </div>
             </div>
         `;
 

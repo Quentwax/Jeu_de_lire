@@ -12,16 +12,25 @@
 </head>
 <body>
 
-<header style="display: flex; justify-content: space-between; align-items: center; padding: 20px; background-color: #f5f5f5;">
-
-<a> ♠ Jeu Dé Lire </a>
-<button> <a href="index.html"> Accueil </a> </button>  
-<button> <a href="manga.html"> Mangas </a> </button>
-<button> <a href="tcg.html"> TCG </a> </button>
-<button> <a href="jeux_societe.html"> Jeux de société </a> </button>
-<input style="padding: 10px; border: 1px solid #ccc; border-radius: 5px;" type="search" id="site-search" name="q" placeholder="Rechercher..." />
-
-</header>
+  <header class="site-header home-header">
+    <a class="brand" href="index.html" aria-label="Jeu Dé Lire, accueil">
+      <span class="brand-mark" aria-hidden="true">♠</span>
+      <span class="brand-copy"><strong>Jeu Dé Lire</strong><small>La boutique de vos passions</small></span>
+    </a>
+    <nav class="home-nav" aria-label="Navigation principale">
+      <a href="manga.html">Mangas</a>
+      <a href="tcg.html">TCG</a>
+      <a href="jeux-videos.html">Jeux Vidéos</a>
+      <a href="jeux_societe.html">Jeux de Société</a>
+    </nav>
+    <div class="home-actions">
+      <form class="home-search" action="catalogue.html" method="get">
+        <label class="sr-only" for="site-search">Rechercher dans le catalogue</label>
+        <input type="search" id="site-search" name="q" placeholder="Rechercher..." aria-label="Rechercher">
+      </form>
+      <a class="button button-outline home-cart" href="panier.html" aria-label="Voir le panier">Panier <span aria-hidden="true">🛒</span></a>
+    </div>
+  </header>
 
 <div class="home-carousel">
   <div id="carousel" aria-label="Photos de présentation">

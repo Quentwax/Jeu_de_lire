@@ -26,38 +26,38 @@
         <label class="sr-only" for="site-search">Rechercher dans le catalogue</label>
         <input type="search" id="site-search" name="q" placeholder="Rechercher..." aria-label="Rechercher">
       </form>
-      <a class="button button-outline home-cart" href="panier.html" aria-label="Voir le panier">Panier <span id="cart-count" style="color:#F08804;">0</span> <span aria-hidden="true">🛒</span></a>
+      <a class="button button-outline home-cart" href="panier.html" aria-label="Voir le panier">Panier <span id="cart-count" class="cart-count">0</span> <span aria-hidden="true">🛒</span></a>
     </div>
   </header>
 
-    <main>
-        <h1 style="text-align: center;">Mon panier</h1>
+    <main class="cart-page">
+        <h1 class="cart-page-title">Mon panier</h1>
 
-        <p id="cart-status" role="status"></p>
+        <p id="cart-status" class="cart-status" role="status"></p>
 
-        <section id="cart-empty" hidden>
-            <h2>Ton panier est vide</h2>
+        <section id="cart-empty" class="cart-empty" hidden aria-labelledby="cart-empty-title">
+            <h2 id="cart-empty-title">Ton panier est vide</h2>
             <p>Découvre nos jeux de société, TCG et mangas.</p>
-            <a href="catalogue.html">Découvrir le catalogue</a>
+            <a class="button button-primary" href="catalogue.html">Découvrir le catalogue</a>
         </section>
 
-        <section id="cart-content" hidden>
-            <div id="cart-items"></div>
+        <section id="cart-content" class="cart-content" hidden aria-label="Contenu du panier">
+            <div id="cart-items" class="cart-items"></div>
 
-            <section id="cart-summary">
-                <h2>Récapitulatif</h2>
+            <section id="cart-summary" class="cart-summary" aria-labelledby="cart-summary-title">
+                <h2 id="cart-summary-title">Récapitulatif</h2>
 
-                <p>
+                <p class="cart-summary-row">
                     Sous-total :
                     <span id="cart-subtotal">0,00 €</span>
                 </p>
 
-                <p>
+                <p class="cart-summary-row cart-summary-total">
                     Total :
                     <strong id="cart-total">0,00 €</strong>
                 </p>
 
-                <button id="clear-cart" type="button" style="border-radius: 10%;">
+                <button id="clear-cart" type="button">
                     Vider le panier
                 </button>
 
